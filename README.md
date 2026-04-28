@@ -127,7 +127,7 @@ We have included a Gradio demo to showcase the capabilities of our ID Document L
 
    ```sh
    git clone https://github.com/MiniAiLive/ID-DocumentLivenessDetection-Docker.git
-   pip install -r requirement.txt
+   pip install -r requirements.txt
    cd gradio
    ```
 2. **Run Gradio Demo:**
