@@ -6,7 +6,7 @@
 
 ## Welcome to the [MiniAiLive](https://www.miniai.live/)!
 Welcome to the ID Document Liveness Detection Docker! MiniAiLive's Complete Document Liveness Detection Solution for Digital Onboarding here!
-With 70% of fraud in digital onboarding and KYC happening with document fraud—or document presentation attacks—identity verification is a critical line of defense against the financial and reputational damage of document fraud. That’s where document liveness detection software comes in. It detects when an identity document is not genuine but instead a document presentation attack.
+With 70% of fraud in digital onboarding and KYC happening with document fraud—or document presentation attacks—identity verification is a critical line of defense against the financial and reputational damage of document fraud. That's where document liveness detection software comes in. It detects when an identity document is not genuine but instead a document presentation attack.
 With our product suite, you can address the three most common presentation attacks universally across all the common types of identity documents anywhere in the world without needing to train on document templates.
 Try it out today!
 
@@ -25,136 +25,192 @@ Try it out today!
 
 ### Prerequisites
 
+- Linux OS (Ubuntu recommended)
 - Python 3.6+
-- Linux
 - CPU: 2 cores or more
 - RAM: 8 GB or more
+- Docker installed ([Install Docker](https://docs.docker.com/engine/install/))
 
 ### Installation Steps
 
-1. **Download the ID Document LivenessDetection Docker Image:**
+#### Step 1: Clone the Repository
 
-   Download the Server Docker Image from the following link:
-   
-   [Download the On-premise Server Installer](https://drive.google.com/file/d/1LOOg0otEIMZc7-08ePUxWmYfMwt-YamO/view?usp=sharing)
+```sh
+git clone https://github.com/MiniAiLive/ID-DocumentLivenessDetection-SDK-Docker.git
+cd ID-DocumentLivenessDetection-SDK-Docker
+```
 
-3. **Install the On-premise Server:**
+#### Step 2: Download the Docker Image from Google Drive
 
-   Run the installer and follow the on-screen instructions to complete the installation. Go to the Download folder and run this command.
-   ```sh
-   $ cd Download
-   $ sudo docker load -i MiniAiLive-IDLiveSDK-DockerImg.tar
-   ```
-   <div align="center">
-      <img src=https://github.com/user-attachments/assets/883ee01e-ee21-45ac-92da-7cecaf902b54 alt="MiniAiLive Installer">
-   </div>
+The Docker image is hosted on Google Drive. Use one of the following methods to download it.
 
-   You can refer our Documentation here. https://docs.miniai.live
+**File details:**
+- Google Drive File ID: `1LOOg0otEIMZc7-08ePUxWmYfMwt-YamO`
+- Expected filename: `MiniAiLive-IDLiveSDK-DockerImg.tar`
 
-4. **Request License and Update:**
+---
 
-   You can generate the License Request file by using this command:
-   ```sh
-   $ sudo chmod 777 ./MiRequest_IDLiveSDK
-   $ sudo ./MiRequest_IDLiveSDK request /home/ubuntu/Download/trial_key.miq
-   ```
-   <div align="center">
-      <img src=https://github.com/user-attachments/assets/2f3ca90f-5b1e-4481-8319-e3737c2fb516 alt="MiniAiLive Installer">
-   </div>
-   
-   Then you can see the license request file on your directory, and send it to us via email or WhatsApp. We will send the license based on your Unique Request file, then you can upload the license file to allow to use. Refer the below images.
+**Method A — Browser Download (simplest):**
 
-   ```sh
-   $ sudo apt install chrony
-   $ sudo chmod 777 ./run_idliveness_docker
-   $ sudo ./run_idliveness_docker /home/ubuntu/Downloads/trial_key.mis 8093 mini-idlivesdk-server
-   ```
-   <div align="center">
-      <img src=https://github.com/user-attachments/assets/325b75d8-8f3e-450d-a20e-2db685a421bb alt="MiniAiLive Installer">
-   </div>
+1. Click this link: [Download On-premise Server Installer](https://drive.google.com/file/d/1LOOg0otEIMZc7-08ePUxWmYfMwt-YamO/view?usp=sharing)
+2. Click the **Download** button (top-right)
+3. If prompted "Google Drive can't scan this file for viruses", click **Download anyway**
+4. The file will be saved to your `~/Downloads` folder
 
-5. **Verify Installation:**
+**Method B — Command-line with `gdown` (recommended for servers):**
 
-   After installation, verify that the On-premise Server is correctly installed by using this command:
-   ```sh
-   $ netstat -tnpl
-   ```
-   If you can see opened your port correctly, the server has been installed successfully. Refer the below image.
-   <div align="center">
-      <img src=https://github.com/user-attachments/assets/66ecad16-496e-4744-aa27-57ac915442d4 alt="MiniAiLive Installer">
-   </div>
+Use the `gdown` Python tool — it handles Google Drive's large-file confirmation automatically.
+
+```sh
+# Install gdown
+pip install gdown
+
+# Download the file using the Google Drive file ID
+gdown https://drive.google.com/uc?id=1LOOg0otEIMZc7-08ePUxWmYfMwt-YamO
+
+# The file will be saved as MiniAiLive-IDLiveSDK-DockerImg.tar in the current directory
+```
+
+**Method C — Command-line with `wget` (if gdown is unavailable):**
+
+```sh
+# Requires Google Drive's confirmation cookie for large files
+wget --load-cookies /tmp/cookies.txt \
+  "https://docs.google.com/uc?export=download&confirm=$(wget --quiet --save-cookies /tmp/cookies.txt --keep-session-cookies --no-check-certificate 'https://docs.google.com/uc?export=download&id=1LOOg0otEIMZc7-08ePUxWmYfMwt-YamO' -O- | sed -rn 's/.*confirm=([0-9A-Za-z_]+).*/\1\n/p')&id=1LOOg0otEIMZc7-08ePUxWmYfMwt-YamO" \
+  -O MiniAiLive-IDLiveSDK-DockerImg.tar && rm -rf /tmp/cookies.txt
+```
+
+#### Step 3: Load the Docker Image
+
+Navigate to your download folder and load the Docker image:
+
+```sh
+cd ~/Downloads
+sudo docker load -i MiniAiLive-IDLiveSDK-DockerImg.tar
+```
+
+<div align="center">
+   <img src=https://github.com/user-attachments/assets/883ee01e-ee21-45ac-92da-7cecaf902b54 alt="Docker Load">
+</div>
+
+You can refer to our documentation at https://docs.miniai.live
+
+#### Step 4: Request a License
+
+Generate a License Request file using the `MiRequest_IDLiveSDK` binary (located in the cloned repo):
+
+```sh
+cd ~/ID-DocumentLivenessDetection-SDK-Docker
+sudo chmod 777 ./MiRequest_IDLiveSDK
+sudo ./MiRequest_IDLiveSDK request /home/ubuntu/Downloads/trial_key.miq
+```
+
+<div align="center">
+   <img src=https://github.com/user-attachments/assets/2f3ca90f-5b1e-4481-8319-e3737c2fb516 alt="License Request">
+</div>
+
+This creates a license request file (`trial_key.miq`). Send it to us via email or WhatsApp. We will send you the license file (`.mis`) based on your unique request.
+
+#### Step 5: Run the Server
+
+Install chrony (time synchronization) and start the server with your license file:
+
+```sh
+sudo apt update
+sudo apt install chrony -y
+sudo chmod 777 ./run_idliveness_docker
+sudo ./run_idliveness_docker /home/ubuntu/Downloads/trial_key.mis 8093 mini-idlivesdk-server
+```
+
+<div align="center">
+   <img src=https://github.com/user-attachments/assets/325b75d8-8f3e-450d-a20e-2db685a421bb alt="Run Server">
+</div>
+
+#### Step 6: Verify Installation
+
+Check that the server is running and listening on the expected port:
+
+```sh
+sudo netstat -tnpl
+```
+
+You should see port `8093` listed. If so, the server has been installed and started successfully.
+
+<div align="center">
+   <img src=https://github.com/user-attachments/assets/66ecad16-496e-4744-aa27-57ac915442d4 alt="Verify Port">
+</div>
 
 ## ID-LivenessSDK API Details
 
 ### Endpoint
 
-- `POST http://127.0.0.1:8093/api/check_id_liveness` ID Document Liveness Detection API
-- `POST http://127.0.0.1:8093/api/check_id_liveness_base64` ID Document Liveness Detection API
-  
+- `POST http://127.0.0.1:8093/api/check_id_liveness` — ID Document Liveness Detection (file upload)
+- `POST http://127.0.0.1:8093/api/check_id_liveness_base64` — ID Document Liveness Detection (base64)
+
 ### Request
 
 - **URL:** `http://127.0.0.1:8093/api/check_id_liveness`
 - **Method:** `POST`
 - **Form Data:**
-  - `image`: The image file (PNG, JPG, etc.) to be analyzed. This should be provided as a file upload.
-<img width="1049" alt="Screenshot 2024-07-16 at 5 12 01 AM" src="https://github.com/user-attachments/assets/d8c35a5a-3556-4975-b457-a3e601a7d730">
+  - `image`: The image file (PNG, JPG, etc.) to be analyzed. Provided as a file upload.
+<img width="1049" alt="API file upload" src="https://github.com/user-attachments/assets/d8c35a5a-3556-4975-b457-a3e601a7d730">
 
 - **URL:** `http://127.0.0.1:8093/api/check_id_liveness_base64`
 - **Method:** `POST`
-- **Raw Data:**
-  - `JSON Format`:
-    {
-       "image": "--base64 image data here--"
-    }
-<img width="1049" alt="Screenshot 2024-07-16 at 5 11 34 AM" src="https://github.com/user-attachments/assets/6621a288-6bcf-4703-bba2-60c35c05fe84">
+- **Raw Data (JSON):**
+  ```json
+  {
+     "image": "--base64 image data here--"
+  }
+  ```
+<img width="1049" alt="API base64" src="https://github.com/user-attachments/assets/6621a288-6bcf-4703-bba2-60c35c05fe84">
 
 ### Response
 
-The API returns a JSON object with the ID document liveness detection details. Here is an example response:
-   <div align="center">
-      <img src="https://github.com/user-attachments/assets/e1c03a1b-d29a-495c-891a-26cc48a0a481" />
-   </div>
+The API returns a JSON object with the ID document liveness detection details. Example:
+
+<div align="center">
+   <img src="https://github.com/user-attachments/assets/e1c03a1b-d29a-495c-891a-26cc48a0a481" />
+</div>
 
 ## Gradio Demo
 
-We have included a Gradio demo to showcase the capabilities of our ID Document Liveness Detection SDK. Gradio is a Python library that allows you to quickly create user interfaces for machine learning models.
+We include a Gradio demo to showcase the ID Document Liveness Detection SDK.
 
 ### How to Run the Gradio Demo
 
-1. **Install Gradio:**
-
-   First, you need to install Gradio. You can do this using pip:
-
+1. **Install Python dependencies** (from the cloned repo root):
    ```sh
-   git clone https://github.com/MiniAiLive/ID-DocumentLivenessDetection-Docker.git
-   pip install -r requirement.txt
-   cd gradio
+   pip install -r requirements.txt
    ```
-2. **Run Gradio Demo:**
+
+2. **Run the Gradio app:**
    ```sh
+   cd gradio
    python app.py
    ```
+
+3. Open your browser to `http://127.0.0.1:8083` and upload an ID document image to test.
+
 ## Python Test API Example
 
-To help you get started with using the API, here is a comprehensive example of how to interact with the ID Document Liveness Detection API using Python. You can use API with another language you want to use like C++, C#, Ruby, Java, Javascript, and more
+Here is a Python script to interact with the API. You can adapt it to other languages (C++, C#, Ruby, Java, JavaScript, etc.).
 
 ### Prerequisites
 
 - Python 3.6+
-- `requests` library (you can install it using `pip install requests`)
+- `requests` library (`pip install requests`)
 
 ### Example Script
-
-This example demonstrates how to send an image file to the API endpoint and process the response.
 
 ```python
 import requests
 
-# URL of the web API endpoint
+# URL of the API endpoint
 url = 'http://127.0.0.1:8093/api/check_id_liveness'
 
 # Path to the image file you want to send
-image_path = './test_image.jpg'
+image_path = './test_image/id_image.jpg'
 
 # Read the image file and send it as form data
 files = {'image': open(image_path, 'rb')}
@@ -167,7 +223,7 @@ try:
     if response.status_code == 200:
         print('Request was successful!')
         # Parse the JSON response
-        response_data = response.json()
+        response_data = response.content
         print('Response Data:', response_data)
     else:
         print('Request failed with status code:', response.status_code)
@@ -177,9 +233,16 @@ except requests.exceptions.RequestException as e:
     print('An error occurred:', e)
 ```
 
+Run it from the `python/` directory:
+
+```sh
+cd python
+python check_id_liveness.py
+```
+
 
 ## Request license
-Feel free to [Contact US](https://www.miniai.live/contact/)  to get a trial License. We are 24/7 online on [WhatsApp](https://wa.me/+19162702374).
+Feel free to [Contact US](https://www.miniai.live/contact/) to get a trial License. We are 24/7 online on [WhatsApp](https://wa.me/+19162702374).
 
 
 ## Face & IDSDK Online Demo, Resources
