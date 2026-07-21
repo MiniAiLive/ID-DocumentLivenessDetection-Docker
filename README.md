@@ -313,6 +313,6 @@ Feel free to [Contact US](https://www.miniai.live/contact/) to get a trial Licen
 For any inquiries or questions, please contact us on [WhatsApp](https://wa.me/+15168245948).
 
 <p align="center">
-<a target="_blank" href="https://t.me/Contact_MiniAiLive"><img src="https://img.shields.io/badge/telegram-@MiniAiLive-blue.svg?logo=telegram" alt="www.miniai.live"></a>&emsp;
+<a target="_blank" href="https://t.me/@assam38"><img src="https://img.shields.io/badge/telegram-@MiniAiLive-blue.svg?logo=telegram" alt="www.miniai.live"></a>&emsp;
 <a target="_blank" href="https://wa.me/+15168245948"><img src="https://img.shields.io/badge/whatsapp-MiniAiLive-blue.svg?logo=whatsapp" alt="www.miniai.live"></a>&emsp;
 </p>
