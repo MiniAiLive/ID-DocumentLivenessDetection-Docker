@@ -52,7 +52,7 @@ The Docker image is hosted on Google Drive. Use one of the following methods to 
 
 **Method A — Browser Download (simplest):**
 
-1. Click this link: [Download On-premise Server Installer](https://drive.google.com/file/d/1LOOg0otEIMZc7-08ePUxWmYfMwt-YamO/view?usp=sharing)
+1. Click this link: [Download On-premise Server Installer](https://drive.google.com/file/d/1gHpAbUKWh3Vzw7u-4xqEbIsIV6zcv5Y-/view?usp=drive_link)
 2. Click the **Download** button (top-right)
 3. If prompted "Google Drive can't scan this file for viruses", click **Download anyway**
 4. The file will be saved to your `~/Downloads` folder
@@ -242,7 +242,7 @@ python check_id_liveness.py
 
 
 ## Request license
-Feel free to [Contact US](https://www.miniai.live/contact/) to get a trial License. We are 24/7 online on [WhatsApp](https://wa.me/+19162702374).
+Feel free to [Contact US](https://www.miniai.live/contact/) to get a trial License. We are 24/7 online on [WhatsApp](https://wa.me/+15168245948).
 
 
 ## Face & IDSDK Online Demo, Resources
